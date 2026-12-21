@@ -1,13 +1,13 @@
 // Edit this file to update the site. Empty values ('') are hidden or shown as "coming soon".
 export const profile = {
   name: 'Rupal Jain',
-  email: '',        // 'you@domain.com'
-  github: '',       // full profile URL
-  linkedin: '',     // full profile URL
-  resume: '',       // put the PDF in /public, then: 'resume.pdf'
-  photo: '',        // put the image in /public, then: 'photo.jpg'
-  university: '',   // your college / university
-  years: '',        // e.g. '2025 – 2029'
+  email: 'jnrupal01@gmail.com',        // 'you@domain.com'
+  github: 'https://github.com/RupalJain01',       // full profile URL
+  linkedin: 'https://www.linkedin.com/in/rupal-jain-57704a375/',     // full profile URL
+  resume: 'resume.pdf',       // put the PDF in /public, then: 'resume.pdf'
+  photo: 'photo.jpeg',        // put the image in /public, then: 'photo.jpg'
+  university: 'Jaypee University of Engineering and Technology',   // your college / university
+  years: '2025 - 2029 ',        // e.g. '2025 – 2029'
 }
 
 export const skills = {
