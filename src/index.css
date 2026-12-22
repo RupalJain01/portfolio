@@ -1,29 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+:root { --ink: 14 16 22; --panel: 23 26 35; --mist: 163 170 189; --blue: 91 134 255; --violet: 160 131 255; --fg: 255 255 255; --on: 14 16 22; }
+[data-theme='light'] { --ink: 244 246 252; --panel: 255 255 255; --mist: 88 97 118; --blue: 59 100 235; --violet: 124 92 230; --fg: 15 23 42; --on: 255 255 255; }
 html { scroll-behavior: smooth; }
-body { @apply bg-ink font-sans text-slate-100 antialiased; }
+body { @apply bg-ink font-sans antialiased; color: rgb(var(--fg)); transition: background-color .3s; }
 :focus-visible { @apply outline outline-2 outline-offset-2 outline-blue; }
+.text-ink { color: rgb(var(--on)); } /* "ink" text sits on accent colours */
 @layer components {
   .card { @apply rounded-2xl border border-white/10 bg-panel p-6; }
   .btn { @apply inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition hover:-translate-y-0.5; }
-  .primary { @apply bg-blue text-ink hover:bg-violet; }
+  .primary { @apply bg-blue hover:bg-violet; color: rgb(var(--on)); }
   .ghost { @apply border border-white/15 hover:border-violet; }
   .off { @apply cursor-not-allowed opacity-50 hover:translate-y-0; }
+  .glass { @apply border border-white/10 backdrop-blur-md; background: rgb(var(--fg) / .04); }
+  .field { @apply mt-1 w-full rounded-lg border border-white/15 bg-ink/60 p-3 outline-none transition focus:border-blue focus:shadow-[0_0_0_3px_rgb(var(--blue)/.2)]; }
 }
 @keyframes drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(7vw,-6vh,0) scale(1.18); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes blink { 50% { opacity: 0; } }
 .aurora { position: absolute; border-radius: 9999px; filter: blur(110px); opacity: .35; animation: drift 22s ease-in-out infinite; }
+[data-theme='light'] .aurora { opacity: .25; }
 .grid-bg { position: absolute; inset: 0; background-size: 56px 56px;
-  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-image: linear-gradient(rgb(var(--fg)/.05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--fg)/.05) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
 .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
-.spot { background: radial-gradient(320px circle at var(--x, 50%) var(--y, 0%), rgba(120,140,255,.2), transparent 60%), rgba(255,255,255,.035); }
+.float { animation: float 6s ease-in-out infinite; }
+.caret { animation: blink 1s steps(1) infinite; }
+.spot { background: radial-gradient(320px circle at var(--x, 50%) var(--y, 0%), rgb(var(--blue)/.2), transparent 60%), rgb(var(--fg)/.035); }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  .aurora, .marquee-track { animation: none; }
+  .aurora, .marquee-track, .float, .caret { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
