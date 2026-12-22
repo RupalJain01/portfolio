@@ -26,6 +26,9 @@ export const projects = [1, 2, 3].map((n) => ({
 
 // Add only real items, e.g. { title: '', detail: '', link: '' }
 export const achievements = {
-  Academic: [], Hackathons: [], 'Technical events': [],
+  Academic: [
+    { title: 'SGPA: 9.74 / 10', detail: 'Semester 3, B.Tech CSE (AI & ML)' },
+    { title: 'CGPA: 9.78 / 10', detail: 'After 3 semesters' },
+  ], Hackathons: [], 'Technical events': [],
   Certifications: [], 'Workshops and activities': [],
 }
