@@ -11,4 +11,19 @@ body { @apply bg-ink font-sans text-slate-100 antialiased; }
   .ghost { @apply border border-white/15 hover:border-violet; }
   .off { @apply cursor-not-allowed opacity-50 hover:translate-y-0; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@keyframes drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(7vw,-6vh,0) scale(1.18); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.aurora { position: absolute; border-radius: 9999px; filter: blur(110px); opacity: .35; animation: drift 22s ease-in-out infinite; }
+.grid-bg { position: absolute; inset: 0; background-size: 56px 56px;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
+.marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.spot { background: radial-gradient(320px circle at var(--x, 50%) var(--y, 0%), rgba(120,140,255,.2), transparent 60%), rgba(255,255,255,.035); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  .aurora, .marquee-track { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+}
