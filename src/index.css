@@ -1,8 +1,8 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root { --ink: 14 16 22; --panel: 23 26 35; --mist: 163 170 189; --blue: 91 134 255; --violet: 160 131 255; --fg: 255 255 255; --on: 14 16 22; }
-[data-theme='light'] { --ink: 244 246 252; --panel: 255 255 255; --mist: 88 97 118; --blue: 59 100 235; --violet: 124 92 230; --fg: 15 23 42; --on: 255 255 255; }
+:root { --ink: 27 20 17; --panel: 40 30 26; --mist: 178 168 166; --blue: 200 184 236; --violet: 214 216 224; --fg: 242 238 244; --on: 27 20 17; }
+[data-theme='light'] { --ink: 246 241 237; --panel: 255 252 250; --mist: 112 98 92; --blue: 125 100 190; --violet: 120 84 66; --fg: 44 31 25; --on: 255 255 255; }
 html { scroll-behavior: smooth; }
 body { @apply bg-ink font-sans antialiased; color: rgb(var(--fg)); transition: background-color .3s; }
 :focus-visible { @apply outline outline-2 outline-offset-2 outline-blue; }

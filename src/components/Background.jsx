@@ -17,7 +17,7 @@ export default function Background() {
     }
     const draw = () => {
       const light = document.documentElement.dataset.theme === 'light'
-      const dot = light ? '90,70,220' : '160,131,255', line = light ? '50,90,230' : '91,134,255'
+      const dot = light ? '125,100,190' : '200,184,236', line = light ? '120,84,66' : '214,216,224'
       ctx.clearRect(0, 0, w, h)
       const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 220)
       g.addColorStop(0, `rgba(${line},.16)`); g.addColorStop(1, `rgba(${line},0)`)
@@ -50,9 +50,9 @@ export default function Background() {
   }, [])
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="aurora -left-[10%] -top-[15%] h-[55vw] w-[55vw] bg-blue/60" />
-      <div className="aurora -bottom-[20%] -right-[10%] h-[50vw] w-[50vw] bg-violet/60" style={{ animationDelay: '-9s' }} />
-      <div className="aurora left-[35%] top-[40%] h-[30vw] w-[30vw] bg-blue/40" style={{ animationDelay: '-4s' }} />
+      <div className="aurora -left-[10%] -top-[15%] h-[55vw] w-[55vw] bg-[#8a5f4a]/55" />
+      <div className="aurora -bottom-[20%] -right-[10%] h-[50vw] w-[50vw] bg-blue/45" style={{ animationDelay: '-9s' }} />
+      <div className="aurora left-[35%] top-[40%] h-[30vw] w-[30vw] bg-violet/25" style={{ animationDelay: '-4s' }} />
       <div className="grid-bg" />
       <canvas ref={ref} className="absolute inset-0" />
     </div>
