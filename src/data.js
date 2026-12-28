@@ -27,6 +27,14 @@ export const projects = [
     demo: 'https://spendsense-rupalj919.streamlit.app/',
     image: 'spendsense.png',
   },
+  {
+    title: '[Project 2 name]',
+    description: 'What it does, what you built and what you learned.',
+    tech: ['Add technologies'],
+    repo: '',
+    demo: '',
+    image: '',
+  },
 ]
 
 // Add only real items, e.g. { title: '', detail: '', link: '' }
