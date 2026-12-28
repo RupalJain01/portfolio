@@ -17,12 +17,17 @@ export const skills = {
 }
 
 // Add a project by copying one object.
-export const projects = [1, 2, 3].map((n) => ({
-  title: `[Project ${n} name]`,
-  description: 'What problem it solves, what you built and what you learned.',
-  tech: ['Add technologies'],
-  repo: '', demo: '', image: '',
-}))
+export const projects = [
+  {
+    title: 'SpendSense: Intelligent Expense Detective',
+    description:
+      'An expense tracker that flags unusual spending and explains why. It categorises transactions from text with TF-IDF and Logistic Regression, and finds anomalies with an Isolation Forest using category-aware features. It caught 15 of 15 planted anomalies (F1 0.97, against 0.39 for amount-only). Built on synthetic data, so real-world results would be lower.',
+    tech: ['Python', 'scikit-learn', 'Streamlit', 'Plotly'],
+    repo: 'https://github.com/RupalJain01/spendsense',
+    demo: 'https://spendsense-rupalj919.streamlit.app/',
+    image: 'spendsense.png',
+  },
+]
 
 // Add only real items, e.g. { title: '', detail: '', link: '' }
 export const achievements = {
