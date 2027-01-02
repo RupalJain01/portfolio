@@ -28,13 +28,14 @@ export const projects = [
     image: 'spendsense.png',
   },
   {
-    title: '[Project 2 name]',
-    description: 'What it does, what you built and what you learned.',
-    tech: ['Add technologies'],
-    repo: '',
-    demo: '',
-    image: '',
-  },
+  title: 'StudyPilot: Student Performance Predictor',
+  description:
+    "Predicts a student's final score and pass chance from study habits, and explains which factors help or hurt. Linear Regression reached an MAE of 3.19 marks and R² of 0.90 (cross-validated 0.896), against an MAE of 10.04 for a baseline. Predictions are explained with SHAP.",
+  tech: ['Python', 'scikit-learn', 'SHAP', 'Streamlit', 'Plotly'],
+  repo: 'https://github.com/RupalJain01/student-predictor',
+  demo: 'https://studypilot-rupal919.streamlit.app/',
+  image: 'studypilot.png',
+},
 ]
 
 // Add only real items, e.g. { title: '', detail: '', link: '' }
